@@ -1,0 +1,13 @@
+{
+  "name": "feature-configuration-api",
+  "version": "1.0.0",
+  "description": "API service to manage feature flags",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.6.1"
+  }
+}
