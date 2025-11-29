@@ -18,20 +18,31 @@ async function initDb() {
     await connection.query(`
       CREATE TABLE IF NOT EXISTS shop_features (
         id INT AUTO_INCREMENT PRIMARY KEY,
-        shop_id VARCHAR(100) INT NOT NULL UNIQUE,
+        shop_id INT NOT NULL UNIQUE,
         features JSON NOT NULL
       )
     `);
 
-    // Insert a default config for testing
-    const defaultFeatures = {
+    // Insert Shop 101 (Banner ON)
+    const featuresShop1 = {
       "show-promo-banner": true,
       "enable-new-checkout": false
     };
 
     await connection.query(
       `INSERT IGNORE INTO shop_features (shop_id, features) VALUES (?, ?)`,
-      ['101', JSON.stringify(defaultFeatures)]
+      ['101', JSON.stringify(featuresShop1)]
+    );
+
+    // Insert Shop 102 (Banner OFF)
+    const featuresShop2 = {
+      "show-promo-banner": false,
+      "enable-new-checkout": false
+    };
+
+    await connection.query(
+      `INSERT IGNORE INTO shop_features (shop_id, features) VALUES (?, ?)`,
+      ['102', JSON.stringify(featuresShop2)]
     );
 
     console.log('Shop features table initialized.');
