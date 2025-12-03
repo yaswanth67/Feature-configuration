@@ -12,7 +12,9 @@ app.use(express.json());
 // Create a new shop's configuration
 app.post("/features", async (req, res) => {
   const { shopId, features } = req.body;
+    console.log("Recevied post request for the feature update");
   if (!shopId || !features) {
+        console.log("INVALID REQUEST");
     return res
       .status(400)
       .json({ error: "shopId and features (JSON object) are required" });
@@ -28,6 +30,7 @@ app.post("/features", async (req, res) => {
       .json({ message: "Shop configuration created", shopId, features });
   } catch (error) {
     if (error.code === "ER_DUP_ENTRY") {
+      console.log("SHOP ID ALREADY EXISTS")
       return res.status(409).json({ error: "Shop ID already exists" });
     }
     res.status(500).json({ error: "Failed to create configuration" });
@@ -38,6 +41,8 @@ app.post("/features", async (req, res) => {
 app.put("/features/:shopId", async (req, res) => {
   const { shopId } = req.params;
   const { features } = req.body;
+  console.log("Recevied Put request for the feature update");
+
   if (!features) {
     return res
       .status(400)
@@ -67,6 +72,7 @@ app.get("/features/:shopId", async (req, res) => {
       [shopId]
     );
     if (rows.length === 0) {
+      console.log("SHOP NOT FOUND")
       res.status(404).json({ error: "Shop not found" });
     } else {
       res.json(rows[0].features);
